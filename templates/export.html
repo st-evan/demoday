@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Timetable Export{% if level_int %} — L{{ level_int }}{% endif %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body { background: #fff; }
+    .export-bar {
+      display: flex; align-items: center; gap: 1.25rem;
+      padding: 12px 2rem; border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .export-bar select {
+      padding: 6px 10px; border: 1px solid var(--border);
+      border-radius: 3px; font-family: inherit; font-size: 0.875rem;
+      background: var(--bg); cursor: pointer;
+    }
+    .export-heading {
+      padding: 2rem 2rem 1rem;
+    }
+    .export-heading h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem; font-weight: 400;
+      color: var(--accent); letter-spacing: -0.02em;
+    }
+    .export-heading p {
+      color: var(--text-muted); font-size: 0.875rem; margin-top: 4px;
+    }
+    .export-grid-wrap { padding: 0 2rem 3rem; }
+
+    @media print {
+      .export-bar { display: none; }
+      .export-heading { padding-top: 0; }
+      body { background: #fff; }
+      .timetable-wrapper { border: none; }
+      .course-chip { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="export-bar">
+  <a href="{{ url_for('index') }}" class="nav-link">← Back</a>
+  <strong style="font-size:0.875rem;">Export</strong>
+  <form method="GET" action="{{ url_for('export') }}" style="display:flex;align-items:center;gap:8px;">
+    <label style="font-size:0.8rem;color:var(--text-muted);">Level</label>
+    <select name="level" onchange="this.form.submit()">
+      <option value="all" {% if level == 'all' %}selected{% endif %}>All Levels</option>
+      <option value="100" {% if level == '100' %}selected{% endif %}>L100</option>
+      <option value="200" {% if level == '200' %}selected{% endif %}>L200</option>
+      <option value="300" {% if level == '300' %}selected{% endif %}>L300</option>
+      <option value="400" {% if level == '400' %}selected{% endif %}>L400</option>
+    </select>
+  </form>
+  <button onclick="window.print()" class="btn-generate" style="margin-left:auto;">🖨 Print</button>
+</div>
+
+<div class="export-heading">
+  <h1>University Timetable</h1>
+  <p>{% if level_int %}Level {{ level_int }} courses only{% else %}All levels — master view{% endif %}</p>
+</div>
+
+<div class="export-grid-wrap">
+  <div class="timetable-wrapper">
+    <table class="timetable-grid">
+      <thead>
+        <tr>
+          <th class="corner-cell"></th>
+          {% for hour in hours %}
+          <th class="hour-header"><span class="mono">{{ hour }}</span></th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for day in days %}
+        <tr>
+          <td class="day-label"><span class="mono">{{ day }}</span></td>
+          {% for hour in hours %}
+          <td class="timetable-cell">
+            {% for entry in grid[day][hour] %}
+              {% set course = cmap.get(entry.course_code) %}
+              {% if course and (level == 'all' or course.level == level_int) %}
+                {% set lecturer = lmap.get(course.lecturer_id) %}
+                {% set venue    = vmap.get(entry.venue_id) %}
+                <div class="course-chip level-{{ course.level }}">
+                  <span class="chip-code">{{ course.code }}</span>
+                  <span class="chip-name">{{ course.name }}</span>
+                  <span class="chip-meta">
+                    {{ lecturer.name if lecturer else '—' }}<br>
+                    {{ venue.name    if venue    else '—' }}
+                  </span>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

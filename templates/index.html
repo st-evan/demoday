@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Timetable{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Weekly Timetable</h1>
+  <div class="level-tabs">
+    <button class="level-tab active" data-level="all">All</button>
+    <button class="level-tab" data-level="100">L100</button>
+    <button class="level-tab" data-level="200">L200</button>
+    <button class="level-tab" data-level="300">L300</button>
+    <button class="level-tab" data-level="400">L400</button>
+    <a href="{{ url_for('export') }}" class="tab-export" id="export-link">↗ Export</a>
+  </div>
+</div>
+
+<div class="timetable-wrapper">
+  <table class="timetable-grid">
+    <thead>
+      <tr>
+        <th class="corner-cell"></th>
+        {% for hour in hours %}
+        <th class="hour-header"><span class="mono">{{ hour }}</span></th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for day in days %}
+      <tr>
+        <td class="day-label"><span class="mono">{{ day }}</span></td>
+        {% for hour in hours %}
+        {% set entries = grid[day][hour] %}
+        <td class="timetable-cell {% if not entries %}empty{% endif %}"
+            data-day="{{ day }}" data-hour="{{ hour }}">
+          {% for entry in entries %}
+            {% set course = cmap.get(entry.course_code) %}
+            {% if course %}
+              {% set lecturer = lmap.get(course.lecturer_id) %}
+              {% set venue    = vmap.get(entry.venue_id) %}
+              <div class="course-chip level-{{ course.level }}"
+                   data-level="{{ course.level }}"
+                   data-course="{{ course.code }}"
+                   data-venue="{{ entry.venue_id }}">
+                <span class="chip-code">{{ course.code }}</span>
+                <span class="chip-name">{{ course.name }}</span>
+                <span class="chip-meta">
+                  {{ lecturer.name if lecturer else '—' }}<br>
+                  {{ venue.name    if venue    else '—' }}
+                </span>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{# ── Placement modal ── #}
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-title" class="modal-title"></h3>
+      <button id="modal-close" class="modal-close-x" aria-label="Close">×</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,794 @@
+{
+  "courses": [
+    {
+      "code": "GES100",
+      "name": "Communication in English",
+      "level": 100,
+      "lecturer_id": "l1",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "MTH110",
+      "name": "Elementary Mathematics I",
+      "level": 100,
+      "lecturer_id": "l2",
+      "sessions_per_week": 3
+    },
+    {
+      "code": "PHY102",
+      "name": "General Physics I",
+      "level": 100,
+      "lecturer_id": "l3",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "CSC180",
+      "name": "Introduction to Computing",
+      "level": 100,
+      "lecturer_id": "l4",
+      "sessions_per_week": 3
+    },
+    {
+      "code": "FSB101",
+      "name": "Foundation of Science",
+      "level": 100,
+      "lecturer_id": "l5",
+      "sessions_per_week": 1
+    },
+    {
+      "code": "MTH210",
+      "name": "Calculus II",
+      "level": 200,
+      "lecturer_id": "l2",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "MTH270",
+      "name": "Linear Algebra",
+      "level": 200,
+      "lecturer_id": "l6",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "STA260",
+      "name": "Probability Theory",
+      "level": 200,
+      "lecturer_id": "l7",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "CSC280",
+      "name": "Data Structures & Algorithms",
+      "level": 200,
+      "lecturer_id": "l8",
+      "sessions_per_week": 4
+    },
+    {
+      "code": "CSC283",
+      "name": "Computer Organisation & Architecture",
+      "level": 200,
+      "lecturer_id": "l9",
+      "sessions_per_week": 3
+    },
+    {
+      "code": "CSC284",
+      "name": "Discrete Mathematics",
+      "level": 200,
+      "lecturer_id": "l4",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "CSC288",
+      "name": "Object-Oriented Programming",
+      "level": 200,
+      "lecturer_id": "l8",
+      "sessions_per_week": 4
+    },
+    {
+      "code": "GES300",
+      "name": "Entrepreneurship & Innovation",
+      "level": 300,
+      "lecturer_id": "l1",
+      "sessions_per_week": 1
+    },
+    {
+      "code": "CSC382",
+      "name": "Database Management Systems",
+      "level": 300,
+      "lecturer_id": "l11",
+      "sessions_per_week": 4
+    },
+    {
+      "code": "CSC394",
+      "name": "Computer Networks",
+      "level": 300,
+      "lecturer_id": "l11",
+      "sessions_per_week": 3
+    },
+    {
+      "code": "CSC395",
+      "name": "Software Engineering",
+      "level": 300,
+      "lecturer_id": "l10",
+      "sessions_per_week": 3
+    },
+    {
+      "code": "CSC396",
+      "name": "Theory of Computation",
+      "level": 300,
+      "lecturer_id": "l10",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "CSC397",
+      "name": "Human-Computer Interaction",
+      "level": 300,
+      "lecturer_id": "l12",
+      "sessions_per_week": 3
+    },
+    {
+      "code": "STA370",
+      "name": "Statistical Computing",
+      "level": 300,
+      "lecturer_id": "l7",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "GES400",
+      "name": "Engineering in Society",
+      "level": 400,
+      "lecturer_id": "l13",
+      "sessions_per_week": 1
+    },
+    {
+      "code": "CSC480",
+      "name": "Machine Learning",
+      "level": 400,
+      "lecturer_id": "l14",
+      "sessions_per_week": 4
+    },
+    {
+      "code": "CSC481",
+      "name": "Operating Systems",
+      "level": 400,
+      "lecturer_id": "l15",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "CSC482",
+      "name": "Computer Graphics",
+      "level": 400,
+      "lecturer_id": "l14",
+      "sessions_per_week": 3
+    },
+    {
+      "code": "CSC483",
+      "name": "Distributed Systems",
+      "level": 400,
+      "lecturer_id": "l15",
+      "sessions_per_week": 3
+    },
+    {
+      "code": "CSC486",
+      "name": "Cybersecurity",
+      "level": 400,
+      "lecturer_id": "l16",
+      "sessions_per_week": 3
+    },
+    {
+      "code": "CSC496",
+      "name": "Final Year Project I",
+      "level": 400,
+      "lecturer_id": "l17",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "CSC497",
+      "name": "Advanced Algorithms",
+      "level": 400,
+      "lecturer_id": "l17",
+      "sessions_per_week": 2
+    },
+    {
+      "code": "TSC390",
+      "name": "Test Course",
+      "level": 300,
+      "lecturer_id": "l18",
+      "sessions_per_week": 2
+    }
+  ],
+  "lecturers": [
+    {
+      "id": "l1",
+      "name": "Dr. Okonkwo",
+      "course_codes": [
+        "GES100",
+        "GES300"
+      ]
+    },
+    {
+      "id": "l2",
+      "name": "Prof. Adeyemi",
+      "course_codes": [
+        "MTH110",
+        "MTH210"
+      ]
+    },
+    {
+      "id": "l3",
+      "name": "Dr. Eze",
+      "course_codes": [
+        "PHY102"
+      ]
+    },
+    {
+      "id": "l4",
+      "name": "Dr. Nwosu",
+      "course_codes": [
+        "CSC180",
+        "CSC284"
+      ]
+    },
+    {
+      "id": "l5",
+      "name": "Dr. Okafor",
+      "course_codes": [
+        "FSB101"
+      ]
+    },
+    {
+      "id": "l6",
+      "name": "Prof. Ibrahim",
+      "course_codes": [
+        "MTH270"
+      ]
+    },
+    {
+      "id": "l7",
+      "name": "Dr. Abdullahi",
+      "course_codes": [
+        "STA260",
+        "STA370"
+      ]
+    },
+    {
+      "id": "l8",
+      "name": "Dr. Chukwu",
+      "course_codes": [
+        "CSC280",
+        "CSC288"
+      ]
+    },
+    {
+      "id": "l9",
+      "name": "Prof. Obiora",
+      "course_codes": [
+        "CSC283"
+      ]
+    },
+    {
+      "id": "l10",
+      "name": "Dr. Yusuf",
+      "course_codes": [
+        "CSC395",
+        "CSC396"
+      ]
+    },
+    {
+      "id": "l11",
+      "name": "Dr. Balogun",
+      "course_codes": [
+        "CSC382",
+        "CSC394"
+      ]
+    },
+    {
+      "id": "l12",
+      "name": "Dr. Emeka",
+      "course_codes": [
+        "CSC397"
+      ]
+    },
+    {
+      "id": "l13",
+      "name": "Dr. Abubakar",
+      "course_codes": [
+        "GES400"
+      ]
+    },
+    {
+      "id": "l14",
+      "name": "Prof. Taiwo",
+      "course_codes": [
+        "CSC480",
+        "CSC482"
+      ]
+    },
+    {
+      "id": "l15",
+      "name": "Dr. Salami",
+      "course_codes": [
+        "CSC481",
+        "CSC483"
+      ]
+    },
+    {
+      "id": "l16",
+      "name": "Dr. Musa",
+      "course_codes": [
+        "CSC486"
+      ]
+    },
+    {
+      "id": "l17",
+      "name": "Prof. Okeke",
+      "course_codes": [
+        "CSC496",
+        "CSC497"
+      ]
+    },
+    {
+      "id": "l18",
+      "name": "Dr Marcus",
+      "course_codes": [
+        "TSC390"
+      ]
+    }
+  ],
+  "venues": [
+    {
+      "id": "v1",
+      "name": "Math-Hall"
+    },
+    {
+      "id": "v2",
+      "name": "Stats-Hall"
+    },
+    {
+      "id": "v3",
+      "name": "CSC-Hall3"
+    },
+    {
+      "id": "v4",
+      "name": "Lab1"
+    },
+    {
+      "id": "v5",
+      "name": "PS-Hall3"
+    },
+    {
+      "id": "v6",
+      "name": "FOS-Hall"
+    },
+    {
+      "id": "v7",
+      "name": "CyberSecurity-Hall2"
+    },
+    {
+      "id": "v8",
+      "name": "InfoTech-Hall3"
+    }
+  ],
+  "timetable": [
+    {
+      "day": "THU",
+      "hour": "14:00",
+      "course_code": "CSC482",
+      "venue_id": "v3"
+    },
+    {
+      "day": "FRI",
+      "hour": "12:00",
+      "course_code": "CSC180",
+      "venue_id": "v2"
+    },
+    {
+      "day": "TUE",
+      "hour": "11:00",
+      "course_code": "STA370",
+      "venue_id": "v3"
+    },
+    {
+      "day": "THU",
+      "hour": "13:00",
+      "course_code": "PHY102",
+      "venue_id": "v4"
+    },
+    {
+      "day": "WED",
+      "hour": "10:00",
+      "course_code": "CSC394",
+      "venue_id": "v5"
+    },
+    {
+      "day": "WED",
+      "hour": "11:00",
+      "course_code": "CSC394",
+      "venue_id": "v5"
+    },
+    {
+      "day": "FRI",
+      "hour": "16:00",
+      "course_code": "MTH270",
+      "venue_id": "v3"
+    },
+    {
+      "day": "TUE",
+      "hour": "16:00",
+      "course_code": "CSC497",
+      "venue_id": "v7"
+    },
+    {
+      "day": "THU",
+      "hour": "14:00",
+      "course_code": "CSC288",
+      "venue_id": "v8"
+    },
+    {
+      "day": "WED",
+      "hour": "10:00",
+      "course_code": "GES100",
+      "venue_id": "v3"
+    },
+    {
+      "day": "TUE",
+      "hour": "09:00",
+      "course_code": "TSC390",
+      "venue_id": "v3"
+    },
+    {
+      "day": "MON",
+      "hour": "14:00",
+      "course_code": "MTH210",
+      "venue_id": "v6"
+    },
+    {
+      "day": "WED",
+      "hour": "13:00",
+      "course_code": "CSC280",
+      "venue_id": "v4"
+    },
+    {
+      "day": "THU",
+      "hour": "15:00",
+      "course_code": "MTH270",
+      "venue_id": "v4"
+    },
+    {
+      "day": "TUE",
+      "hour": "15:00",
+      "course_code": "MTH110",
+      "venue_id": "v5"
+    },
+    {
+      "day": "FRI",
+      "hour": "11:00",
+      "course_code": "CSC397",
+      "venue_id": "v3"
+    },
+    {
+      "day": "FRI",
+      "hour": "12:00",
+      "course_code": "CSC397",
+      "venue_id": "v3"
+    },
+    {
+      "day": "FRI",
+      "hour": "14:00",
+      "course_code": "FSB101",
+      "venue_id": "v2"
+    },
+    {
+      "day": "THU",
+      "hour": "13:00",
+      "course_code": "GES400",
+      "venue_id": "v6"
+    },
+    {
+      "day": "WED",
+      "hour": "14:00",
+      "course_code": "CSC496",
+      "venue_id": "v6"
+    },
+    {
+      "day": "FRI",
+      "hour": "15:00",
+      "course_code": "CSC397",
+      "venue_id": "v3"
+    },
+    {
+      "day": "MON",
+      "hour": "14:00",
+      "course_code": "CSC482",
+      "venue_id": "v3"
+    },
+    {
+      "day": "MON",
+      "hour": "15:00",
+      "course_code": "CSC482",
+      "venue_id": "v3"
+    },
+    {
+      "day": "TUE",
+      "hour": "09:00",
+      "course_code": "CSC284",
+      "venue_id": "v8"
+    },
+    {
+      "day": "TUE",
+      "hour": "10:00",
+      "course_code": "CSC284",
+      "venue_id": "v8"
+    },
+    {
+      "day": "THU",
+      "hour": "09:00",
+      "course_code": "CSC480",
+      "venue_id": "v1"
+    },
+    {
+      "day": "THU",
+      "hour": "10:00",
+      "course_code": "CSC480",
+      "venue_id": "v1"
+    },
+    {
+      "day": "WED",
+      "hour": "12:00",
+      "course_code": "PHY102",
+      "venue_id": "v3"
+    },
+    {
+      "day": "TUE",
+      "hour": "11:00",
+      "course_code": "CSC486",
+      "venue_id": "v7"
+    },
+    {
+      "day": "TUE",
+      "hour": "12:00",
+      "course_code": "CSC486",
+      "venue_id": "v7"
+    },
+    {
+      "day": "TUE",
+      "hour": "10:00",
+      "course_code": "CSC395",
+      "venue_id": "v6"
+    },
+    {
+      "day": "WED",
+      "hour": "14:00",
+      "course_code": "CSC283",
+      "venue_id": "v3"
+    },
+    {
+      "day": "THU",
+      "hour": "16:00",
+      "course_code": "CSC180",
+      "venue_id": "v1"
+    },
+    {
+      "day": "THU",
+      "hour": "11:00",
+      "course_code": "MTH110",
+      "venue_id": "v8"
+    },
+    {
+      "day": "TUE",
+      "hour": "14:00",
+      "course_code": "CSC382",
+      "venue_id": "v3"
+    },
+    {
+      "day": "TUE",
+      "hour": "15:00",
+      "course_code": "CSC382",
+      "venue_id": "v3"
+    },
+    {
+      "day": "FRI",
+      "hour": "10:00",
+      "course_code": "CSC480",
+      "venue_id": "v7"
+    },
+    {
+      "day": "FRI",
+      "hour": "11:00",
+      "course_code": "CSC480",
+      "venue_id": "v7"
+    },
+    {
+      "day": "FRI",
+      "hour": "14:00",
+      "course_code": "CSC497",
+      "venue_id": "v1"
+    },
+    {
+      "day": "FRI",
+      "hour": "16:00",
+      "course_code": "CSC486",
+      "venue_id": "v4"
+    },
+    {
+      "day": "THU",
+      "hour": "12:00",
+      "course_code": "CSC395",
+      "venue_id": "v2"
+    },
+    {
+      "day": "THU",
+      "hour": "12:00",
+      "course_code": "CSC481",
+      "venue_id": "v6"
+    },
+    {
+      "day": "MON",
+      "hour": "16:00",
+      "course_code": "CSC280",
+      "venue_id": "v5"
+    },
+    {
+      "day": "MON",
+      "hour": "15:00",
+      "course_code": "CSC382",
+      "venue_id": "v4"
+    },
+    {
+      "day": "MON",
+      "hour": "16:00",
+      "course_code": "CSC382",
+      "venue_id": "v4"
+    },
+    {
+      "day": "WED",
+      "hour": "09:00",
+      "course_code": "STA260",
+      "venue_id": "v2"
+    },
+    {
+      "day": "MON",
+      "hour": "09:00",
+      "course_code": "CSC483",
+      "venue_id": "v3"
+    },
+    {
+      "day": "THU",
+      "hour": "09:00",
+      "course_code": "TSC390",
+      "venue_id": "v4"
+    },
+    {
+      "day": "THU",
+      "hour": "10:00",
+      "course_code": "CSC280",
+      "venue_id": "v6"
+    },
+    {
+      "day": "WED",
+      "hour": "16:00",
+      "course_code": "CSC288",
+      "venue_id": "v3"
+    },
+    {
+      "day": "TUE",
+      "hour": "16:00",
+      "course_code": "MTH210",
+      "venue_id": "v4"
+    },
+    {
+      "day": "WED",
+      "hour": "13:00",
+      "course_code": "CSC394",
+      "venue_id": "v6"
+    },
+    {
+      "day": "MON",
+      "hour": "13:00",
+      "course_code": "GES100",
+      "venue_id": "v8"
+    },
+    {
+      "day": "MON",
+      "hour": "13:00",
+      "course_code": "CSC481",
+      "venue_id": "v5"
+    },
+    {
+      "day": "WED",
+      "hour": "16:00",
+      "course_code": "CSC395",
+      "venue_id": "v5"
+    },
+    {
+      "day": "WED",
+      "hour": "15:00",
+      "course_code": "CSC496",
+      "venue_id": "v2"
+    },
+    {
+      "day": "MON",
+      "hour": "10:00",
+      "course_code": "STA370",
+      "venue_id": "v1"
+    },
+    {
+      "day": "WED",
+      "hour": "09:00",
+      "course_code": "MTH110",
+      "venue_id": "v8"
+    },
+    {
+      "day": "THU",
+      "hour": "16:00",
+      "course_code": "GES300",
+      "venue_id": "v6"
+    },
+    {
+      "day": "MON",
+      "hour": "11:00",
+      "course_code": "CSC483",
+      "venue_id": "v1"
+    },
+    {
+      "day": "MON",
+      "hour": "12:00",
+      "course_code": "CSC483",
+      "venue_id": "v1"
+    },
+    {
+      "day": "TUE",
+      "hour": "13:00",
+      "course_code": "CSC280",
+      "venue_id": "v2"
+    },
+    {
+      "day": "THU",
+      "hour": "15:00",
+      "course_code": "CSC180",
+      "venue_id": "v7"
+    },
+    {
+      "day": "MON",
+      "hour": "12:00",
+      "course_code": "STA260",
+      "venue_id": "v5"
+    },
+    {
+      "day": "FRI",
+      "hour": "09:00",
+      "course_code": "CSC288",
+      "venue_id": "v3"
+    },
+    {
+      "day": "FRI",
+      "hour": "10:00",
+      "course_code": "CSC288",
+      "venue_id": "v3"
+    },
+    {
+      "day": "TUE",
+      "hour": "12:00",
+      "course_code": "CSC396",
+      "venue_id": "v3"
+    },
+    {
+      "day": "TUE",
+      "hour": "13:00",
+      "course_code": "CSC396",
+      "venue_id": "v3"
+    },
+    {
+      "day": "MON",
+      "hour": "10:00",
+      "course_code": "CSC283",
+      "venue_id": "v6"
+    },
+    {
+      "day": "MON",
+      "hour": "11:00",
+      "course_code": "CSC283",
+      "venue_id": "v6"
+    }
+  ]
+}

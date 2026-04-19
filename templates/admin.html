@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+{% block title %}Admin — Smart Timetable{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Admin Panel</h1>
+  <p class="page-subtitle">Manage courses, lecturers, and venues. Changes take effect on the next generation.</p>
+</div>
+
+{# ──────────── COURSES ──────────── #}
+<section class="admin-section">
+  <div class="admin-section-header">
+    <h2 class="section-title">Courses</h2>
+    <span class="entity-count">{{ courses|length }}</span>
+  </div>
+
+  {# Inline edit form — hidden until an Edit button is clicked #}
+  <div id="edit-course-form" class="edit-form hidden">
+    <form method="POST" action="{{ url_for('admin_courses') }}">
+      <input type="hidden" name="action" value="edit">
+      <input type="hidden" name="code"   id="ec-code">
+      <div class="edit-form-fields">
+        <div class="form-field">
+          <label>Code</label>
+          <input type="text" id="ec-code-display" class="input-text short" disabled>
+        </div>
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" name="name" id="ec-name" class="input-text" required>
+        </div>
+        <div class="form-field">
+          <label>Lecturer</label>
+          <select name="lecturer_id" id="ec-lecturer" class="input-select">
+            {% for l in lecturers %}
+            <option value="{{ l.id }}">{{ l.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Sess / wk</label>
+          <input type="number" name="sessions_per_week" id="ec-spw" min="1" max="5" class="input-text short">
+        </div>
+        <div class="edit-form-actions">
+          <button type="submit" class="btn-save">Save</button>
+          <button type="button" class="btn-cancel-edit" data-target="edit-course-form">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Code</th><th>Name</th><th>Level</th><th>Lecturer</th>
+        <th class="center">Sess/wk</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in courses | sort(attribute='level') %}
+      <tr>
+        <td><span class="mono level-badge level-{{ c.level }}">{{ c.code }}</span></td>
+        <td>{{ c.name }}</td>
+        <td>L{{ c.level }}</td>
+        <td>{{ lmap[c.lecturer_id].name if c.lecturer_id in lmap else '—' }}</td>
+        <td class="center mono">{{ c.sessions_per_week }}</td>
+        <td class="row-actions">
+          <button class="btn-row-edit btn-edit-course"
+                  data-code="{{ c.code }}"
+                  data-name="{{ c.name }}"
+                  data-lecturer="{{ c.lecturer_id }}"
+                  data-spw="{{ c.sessions_per_week }}">Edit</button>
+          <form method="POST" action="{{ url_for('admin_courses') }}" class="inline-form"
+                onsubmit="return confirm('Delete {{ c.code }}? This also removes it from the timetable.')">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="code"   value="{{ c.code }}">
+            <button type="submit" class="btn-row-delete">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <details class="add-form-details">
+    <summary class="add-form-toggle">+ Add course</summary>
+    <form method="POST" action="{{ url_for('admin_courses') }}" class="add-form">
+      <input type="hidden" name="action" value="add">
+      <div class="add-form-fields">
+        <div class="form-field">
+          <label>Code</label>
+          <input type="text" name="code" placeholder="e.g. CSC490" class="input-text short" required>
+        </div>
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" name="name" placeholder="Course name" class="input-text" required>
+        </div>
+        <div class="form-field">
+          <label>Lecturer</label>
+          <select name="lecturer_id" class="input-select">
+            {% for l in lecturers %}
+            <option value="{{ l.id }}">{{ l.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Sess / wk</label>
+          <input type="number" name="sessions_per_week" value="2" min="1" max="5" class="input-text short">
+        </div>
+        <button type="submit" class="btn-add">Add</button>
+      </div>
+    </form>
+  </details>
+</section>
+
+{# ──────────── LECTURERS ──────────── #}
+<section class="admin-section">
+  <div class="admin-section-header">
+    <h2 class="section-title">Lecturers</h2>
+    <span class="entity-count">{{ lecturers|length }}</span>
+  </div>
+
+  <div id="edit-lecturer-form" class="edit-form hidden">
+    <form method="POST" action="{{ url_for('admin_lecturers') }}">
+      <input type="hidden" name="action" value="edit">
+      <input type="hidden" name="id"     id="el-id">
+      <div class="edit-form-fields">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" name="name" id="el-name" class="input-text" required>
+        </div>
+        <div class="form-field">
+          <label>Course 1</label>
+          <select name="course1" id="el-course1" class="input-select">
+            <option value="">— none —</option>
+            {% for c in courses | sort(attribute='level') %}
+            <option value="{{ c.code }}">[L{{ c.level }}] {{ c.code }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Course 2</label>
+          <select name="course2" id="el-course2" class="input-select">
+            <option value="">— none —</option>
+            {% for c in courses | sort(attribute='level') %}
+            <option value="{{ c.code }}">[L{{ c.level }}] {{ c.code }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="edit-form-actions">
+          <button type="submit" class="btn-save">Save</button>
+          <button type="button" class="btn-cancel-edit" data-target="edit-lecturer-form">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <table class="admin-table">
+    <thead>
+      <tr><th>Name</th><th>Assigned courses</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for l in lecturers %}
+      <tr>
+        <td>{{ l.name }}</td>
+        <td>
+          {% for code in l.course_codes %}
+          <span class="tag">{{ code }}</span>
+          {% else %}
+          <span class="text-muted">—</span>
+          {% endfor %}
+        </td>
+        <td class="row-actions">
+          <button class="btn-row-edit btn-edit-lecturer"
+                  data-id="{{ l.id }}"
+                  data-name="{{ l.name }}"
+                  data-courses="{{ l.course_codes | join(',') }}">Edit</button>
+          <form method="POST" action="{{ url_for('admin_lecturers') }}" class="inline-form"
+                onsubmit="return confirm('Delete {{ l.name }}?')">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="id"     value="{{ l.id }}">
+            <button type="submit" class="btn-row-delete">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <details class="add-form-details">
+    <summary class="add-form-toggle">+ Add lecturer</summary>
+    <form method="POST" action="{{ url_for('admin_lecturers') }}" class="add-form">
+      <input type="hidden" name="action" value="add">
+      <div class="add-form-fields">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" name="name" placeholder="Dr. Surname" class="input-text" required>
+        </div>
+        <div class="form-field">
+          <label>Course 1</label>
+          <select name="course1" class="input-select">
+            <option value="">— none —</option>
+            {% for c in courses | sort(attribute='level') %}
+            <option value="{{ c.code }}">[L{{ c.level }}] {{ c.code }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Course 2</label>
+          <select name="course2" class="input-select">
+            <option value="">— none —</option>
+            {% for c in courses | sort(attribute='level') %}
+            <option value="{{ c.code }}">[L{{ c.level }}] {{ c.code }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn-add">Add</button>
+      </div>
+    </form>
+  </details>
+</section>
+
+{# ──────────── VENUES ──────────── #}
+<section class="admin-section">
+  <div class="admin-section-header">
+    <h2 class="section-title">Venues</h2>
+    <span class="entity-count">{{ venues|length }}</span>
+  </div>
+
+  <div id="edit-venue-form" class="edit-form hidden">
+    <form method="POST" action="{{ url_for('admin_venues') }}">
+      <input type="hidden" name="action" value="edit">
+      <input type="hidden" name="id"     id="ev-id">
+      <div class="edit-form-fields">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" name="name" id="ev-name" class="input-text" required>
+        </div>
+        <div class="edit-form-actions">
+          <button type="submit" class="btn-save">Save</button>
+          <button type="button" class="btn-cancel-edit" data-target="edit-venue-form">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <table class="admin-table">
+    <thead>
+      <tr><th>Name</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for v in venues %}
+      <tr>
+        <td>{{ v.name }}</td>
+        <td class="row-actions">
+          <button class="btn-row-edit btn-edit-venue"
+                  data-id="{{ v.id }}" data-name="{{ v.name }}">Edit</button>
+          <form method="POST" action="{{ url_for('admin_venues') }}" class="inline-form"
+                onsubmit="return confirm('Delete {{ v.name }}? This also removes it from the timetable.')">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="id"     value="{{ v.id }}">
+            <button type="submit" class="btn-row-delete">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <details class="add-form-details">
+    <summary class="add-form-toggle">+ Add venue</summary>
+    <form method="POST" action="{{ url_for('admin_venues') }}" class="add-form">
+      <input type="hidden" name="action" value="add">
+      <div class="add-form-fields">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" name="name" placeholder="Hall name" class="input-text" required>
+        </div>
+        <button type="submit" class="btn-add">Add</button>
+      </div>
+    </form>
+  </details>
+</section>
+{% endblock %}

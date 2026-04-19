@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Smart Timetable{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="{{ url_for('index') }}" class="navbar-brand">Smart Timetable</a>
+  <div class="navbar-links">
+    <a href="{{ url_for('index') }}"
+       class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Timetable</a>
+    <a href="{{ url_for('admin') }}"
+       class="nav-link {% if request.endpoint == 'admin' %}active{% endif %}">Admin</a>
+  </div>
+  <form method="POST" action="{{ url_for('generate') }}" id="generate-form">
+    <button type="submit" class="btn-generate">↻ Generate</button>
+  </form>
+</nav>
+
+<main class="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<script>
+  const COURSE_DATA = {{ courses | tojson }};
+  const VENUE_DATA  = {{ venues  | tojson }};
+</script>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
